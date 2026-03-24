@@ -1,91 +1,92 @@
-# Movieflix - API de Gerenciamento de Filmes
+# 🎬 Movieflix
 
-O **Movieflix** é uma API RESTful desenvolvida em **Java** com **Spring Boot** para o gerenciamento de um catálogo de filmes, categorias e plataformas de streaming. A aplicação conta com autenticação baseada em **JWT (JSON Web Token)** e controle de acesso, permitindo que usuários cadastrados gerenciem seus catálogos de forma segura.
+[![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=java)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-brightgreen?style=for-the-badge&logo=springboot)](https://spring.io/projects/spring-boot)
+[![Docker](https://img.shields.io/badge/Docker-Container-blue?style=for-the-badge&logo=docker)](https://www.docker.com/)
 
-## 🚀 Tecnologias Utilizadas
+O **Movieflix** é uma API REST moderna desenvolvida para a gestão de um catálogo de filmes, categorias e plataformas de streaming. O projeto foca em fornecer uma base sólida para sistemas de entretenimento, utilizando as versões mais recentes do ecossistema Java.
 
-- **Java 21**
-- **Spring Boot 4.0.2**
-- **Spring Data JPA** (Persistência de dados)
-- **Spring Security** (Autenticação e Autorização)
-- **JWT (java-jwt)** (Segurança baseada em tokens)
-- **PostgreSQL** (Banco de dados relacional)
-- **Flyway** (Migrações do banco de dados)
-- **MapStruct** (Mapeamento de DTOs)
-- **Lombok** (Produtividade no desenvolvimento)
-- **Docker & Docker Compose** (Containerização do banco de dados)
-- **SpringDoc OpenAPI (Swagger)** (Documentação da API)
+---
 
-## 🏗️ Estrutura do Projeto
+## 🚀 Tecnologias e Ferramentas
 
-O projeto segue a arquitetura padrão do Spring Boot, organizada da seguinte forma:
+O projeto utiliza uma stack tecnológica atualizada:
 
-- `controller`: Endpoints da API.
-- `service`: Camada de lógica de negócio.
-- `repository`: Interfaces para comunicação com o banco de dados.
-- `model`: Entidades de domínio.
-- `dto`: Objetos de transferência de dados (Request/Response).
-- `mapper`: Interfaces MapStruct para conversão entre Entidades e DTOs.
-- `security`: Configurações de segurança, filtros e gerenciamento de tokens.
-- `exception`: Manipulação global de erros e exceções customizadas.
-- `resources/db/migration`: Scripts SQL do Flyway para versionamento do banco.
+* **Linguagem:** Java 21 (LTS)
+* **Framework:** Spring Boot 4.0.2
+* **Persistência & ORM:** Spring Data JPA e Hibernate
+* **Banco de Dados:** PostgreSQL (Produção/Dev) e H2 Database (Testes)
+* **Migrações de Banco:** Flyway
+* **Segurança:** Spring Security com JWT
+* **Mapeamento de Objetos:** MapStruct e Lombok
+* **Conteinerização:** Docker e Docker Compose
 
-## 🛠️ Como Executar o Projeto
+---
+
+## 🛠️ Funcionalidades Principais
+
+* **Gestão de Catálogo:** CRUD completo de filmes, com metadados e categorização.
+* **Plataformas de Streaming:** Gerenciamento de onde os títulos estão disponíveis.
+* **Padronização de Erros:** Respostas de erro limpas e previsíveis.
+* **Evolução de Banco de Dados:** Controle de versão de tabelas com Flyway.
+
+### 🛡️ Segurança com JWT (Stateless)
+O projeto implementa uma camada robusta de segurança:
+* **Autenticação via JWT:** Tokens seguros para autenticação sem estado.
+* **Proteção de Endpoints:** Controle de acesso granular baseado em funções de usuário.
+* **Criptografia:** Armazenamento seguro de senhas com BCrypt.
+
+---
+
+## 📂 Arquitetura do Projeto
+
+O projeto segue a **Arquitetura em Camadas**, garantindo separação de responsabilidades:
+
+1.  **Controller:** Porta de entrada para validação de entrada e orquestração HTTP.
+2.  **Service:** Onde residem as regras de negócio.
+3.  **Repository:** Abstração de acesso ao banco via interfaces JPA.
+4.  **DTO/Mapper:** Garantem que as entidades de banco não sejam expostas diretamente.
+
+---
+
+## ⚙️ Como Executar o Projeto
 
 ### Pré-requisitos
-
-- Java 21 instalado.
-- Docker e Docker Compose instalados.
-- Maven (ou utilizar o `mvnw` incluso no projeto).
+* Docker e Docker Compose instalados.
+* JDK 21 ou superior.
 
 ### Passo a Passo
 
-1. **Clonar o repositório:**
-   ```bash
-   git clone <url-do-repositorio>
-   cd Movieflix
-   ```
+1. **Clone o repositório:**
+```bash
+git clone https://github.com/PedroMolon/MovieFlix.git
+cd MovieFlix
+```
 
-2. **Configurar as variáveis de ambiente:**
-   Crie um arquivo `.env` na raiz do projeto (ou configure as variáveis no seu ambiente) com as seguintes chaves:
-   ```env
-   DB_PASSWORD=sua_senha_do_banco
-   JWT_SECRET=seu_segredo_jwt
-   ```
+2. **Inicie os serviços com Docker Compose:**
+```bash
+docker-compose up -d
+```
 
-3. **Subir o banco de dados via Docker:**
-   ```bash
-   docker-compose up -d
-   ```
-
-4. **Executar a aplicação:**
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-
-5. **Acessar a documentação (Swagger):**
-   Após iniciar, a documentação interativa da API estará disponível em:
-   `http://localhost:8080/swagger-ui/index.html`
-
-## 🔐 Endpoints Principais
-
-### Autenticação (`/auth`)
-- `POST /auth/register`: Cadastro de novo usuário.
-- `POST /auth/login`: Autenticação e geração de token JWT.
-
-### Filmes (`/movies`)
-- `GET /movies`: Lista todos os filmes.
-- `GET /movies/{id}`: Detalhes de um filme específico.
-- `POST /movies`: Cadastra um novo filme (Requer autenticação).
-- `PUT /movies/{id}`: Atualiza um filme existente (Requer autenticação).
-- `DELETE /movies/{id}`: Remove um filme (Requer autenticação).
-
-### Categorias (`/categories`) e Streaming (`/streaming`)
-- Endpoints similares para gerenciamento de categorias e plataformas de streaming.
-
-## 📝 Notas
-- O banco de dados PostgreSQL roda na porta `5433` conforme definido no `docker-compose.yaml`.
-- O Flyway executará as migrações automaticamente ao iniciar a aplicação pela primeira vez.
+3. **Execute a aplicação:**
+```bash
+./mvnw spring-boot:run
+```
 
 ---
-Desenvolvido por [Pedro Molon](https://github.com/pedromolon)
+
+## 📝 Documentação da API (Endpoints Principais)
+
+| Método | Endpoint | Descrição |
+| :--- | :--- | :--- |
+| `POST` | `/auth/login` | Autenticação de usuário e geração de token |
+| `GET` | `/movies` | Listagem de todos os filmes |
+| `GET` | `/categories` | Listagem de categorias |
+| `GET` | `/streaming` | Listagem de plataformas |
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido com ☕ por **Pedro Molon**.
+Conecte-se comigo no [LinkedIn](https://www.linkedin.com/in/pedromolon/) ou veja outros projetos no meu [GitHub](https://github.com/PedroMolon).
